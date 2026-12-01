@@ -39,15 +39,27 @@ class ParcelImages(torch.utils.data.Dataset):
             np.asarray(Image.fromarray(im).resize((IMAGE_SIZE, IMAGE_SIZE), Image.BILINEAR))
             for im in x
         ])
-        self.mean = torch.tensor(MEAN).view(3, 1, 1)
-        self.std = torch.tensor(STD).view(3, 1, 1)
 
     def __len__(self):
         return len(self.y)
 
     def __getitem__(self, i):
-        x = torch.from_numpy(self.x[i]).permute(2, 0, 1).float().div_(255)
-        return x.sub_(self.mean).div_(self.std), int(self.y[i])
+        # Keep uint8: 4x less PCIe traffic; normalize on the GPU.
+        return torch.from_numpy(self.x[i]).permute(2, 0, 1), int(self.y[i])
+
+
+_NORM = {}
+
+
+def _normalize(x, device):
+    key = str(device)
+    if key not in _NORM:
+        _NORM[key] = (
+            torch.tensor(MEAN, device=device).view(1, 3, 1, 1),
+            torch.tensor(STD, device=device).view(1, 3, 1, 1),
+        )
+    mean, std = _NORM[key]
+    return x.to(device, non_blocking=True).float().div_(255).sub_(mean).div_(std)
 
 
 def build_model() -> torch.nn.Module:
@@ -60,19 +72,20 @@ def make_optimizer(model):
 
 def train_loader():
     return torch.utils.data.DataLoader(ParcelImages("train"), batch_size=BATCH_SIZE,
-                                       shuffle=True, num_workers=NUM_WORKERS)
+                                       shuffle=True, num_workers=NUM_WORKERS, pin_memory=True)
 
 
 def infer_loader():
     return torch.utils.data.DataLoader(ParcelImages("test"), batch_size=INFER_BATCH,
-                                       shuffle=False, num_workers=NUM_WORKERS)
+                                       shuffle=False, num_workers=NUM_WORKERS, pin_memory=True)
 
 
 def train_one_epoch(model, opt, loader, device) -> list[float]:
     model.train()
     losses = []
     for step, (x, y) in enumerate(loader):
-        x, y = x.to(device), y.to(device)
+        x = _normalize(x, device)
+        y = y.to(device, non_blocking=True)
         loss = F.cross_entropy(model(x), y)
         opt.zero_grad()
         loss.backward()
@@ -89,4 +102,4 @@ def prepare_for_inference(model, device):
 
 @torch.no_grad()
 def infer_step(model, x):
-    return model(x)
+    return model(_normalize(x, x.device))
