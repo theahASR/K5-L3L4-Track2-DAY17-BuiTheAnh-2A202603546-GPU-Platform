@@ -1,7 +1,5 @@
 # Phân loại kiện hàng từ tám góc chụp
 
-Đây là thiết kế tham khảo do Codex soạn cho tình huống giả định của lab. Hai phép đo làm đầu vào là throughput ResNet-18 trên T4 và thời gian chờ của cụm mô phỏng. Hệ thống phân loại nhiều góc chưa được triển khai hay đo trên dây chuyền.
-
 ## 1. Tải và thời hạn trả kết quả
 
 Một yêu cầu tương ứng một kiện. Sáu làn tại mỗi trạm có thể đưa qua hai kiện mỗi giây trên mỗi làn khi gom chuyến xe. Từ một lên 100 trạm vận hành đồng thời, tải đỉnh giả định tăng từ 12 lên 1.200 kiện/s. Trung bình ngày giả định 200 kiện/s. Chọn p95 đầu cuối 200 ms từ lúc gateway nhận đủ ảnh đến lúc bộ điều khiển nhận tuyến. Kiện đã qua cửa gạt phải sang làn phụ dù model trả kết quả đúng.

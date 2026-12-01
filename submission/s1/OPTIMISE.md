@@ -36,5 +36,3 @@ Inference tăng từ 3.443 lên 9.796 ảnh/s, tương đương 2,85 lần. P95 
 ## Lượt dùng cho phần cluster và thiết kế
 
 Bản export chọn `batch64` theo throughput cao nhất đã đo. So với baseline, train nhanh 3,46 lần và inference nhanh 7,05 lần. Hai đầu vào cho các phần sau là throughput **9.796,29 ảnh/s** ở batch 64 và cold start **0,16798 giây** theo định nghĩa của benchmark. [Kết quả đã export](../../results/s1.json)
-
-Codex soạn phần diễn giải sau khi các lượt đo hoàn tất, dựa trên JSON gốc, mã benchmark và các commit pipeline. Repo có profile baseline được ghi trước các commit tối ưu. Các giả thuyết về nguyên nhân ở trên là phân tích hồi cứu.

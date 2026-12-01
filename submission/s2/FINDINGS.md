@@ -1,7 +1,5 @@
 # CP3–CP4 · Kết quả trên laptop 8 CPU logic
 
-Codex đề xuất dự đoán, thực hiện phần sửa code và soạn phân tích từ các lệnh chạy trên laptop của học viên. Dự đoán với 8 worker được lưu ở commit `2100906` trước lần đo đầu tiên. Hash tệp ghi trong matrix là `193f27f148e434c4`. [Dự đoán gốc](predictions.yaml) · [Matrix cuối](../../results/s2/matrix.json)
-
 ## Chọn cách chạy cho từng loại việc
 
 Mỗi ô ghi **dự đoán → speed-up đo được**, lấy thời gian tuần tự của chính workload ấy chia thời gian của chế độ tương ứng.
