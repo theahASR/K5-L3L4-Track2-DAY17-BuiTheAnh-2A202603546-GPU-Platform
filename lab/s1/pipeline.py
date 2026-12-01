@@ -19,7 +19,6 @@ import numpy as np
 import torch
 import torch.nn.functional as F
 import torchvision
-import torchvision.transforms as T
 from PIL import Image
 
 from lab.common import DATA
@@ -34,15 +33,21 @@ MEAN, STD = (0.491, 0.482, 0.447), (0.247, 0.243, 0.262)
 class ParcelImages(torch.utils.data.Dataset):
     def __init__(self, split: str):
         d = np.load(DATA / "cifar10k.npz")
-        self.x, self.y = d[f"x_{split}"], d[f"y_{split}"]
-        self.tf = T.Compose([T.ToTensor(), T.Normalize(MEAN, STD)])
+        x, self.y = d[f"x_{split}"], d[f"y_{split}"]
+        # Resize 32x32 -> 64x64 once instead of once per item.
+        self.x = np.stack([
+            np.asarray(Image.fromarray(im).resize((IMAGE_SIZE, IMAGE_SIZE), Image.BILINEAR))
+            for im in x
+        ])
+        self.mean = torch.tensor(MEAN).view(3, 1, 1)
+        self.std = torch.tensor(STD).view(3, 1, 1)
 
     def __len__(self):
         return len(self.y)
 
     def __getitem__(self, i):
-        img = Image.fromarray(self.x[i]).resize((IMAGE_SIZE, IMAGE_SIZE), Image.BILINEAR)
-        return self.tf(img), int(self.y[i])
+        x = torch.from_numpy(self.x[i]).permute(2, 0, 1).float().div_(255)
+        return x.sub_(self.mean).div_(self.std), int(self.y[i])
 
 
 def build_model() -> torch.nn.Module:
