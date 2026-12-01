@@ -1,0 +1,54 @@
+# Kịch bản thiết kế do Codex đề xuất. Tải, độ trễ tầng và đơn giá là giả định.
+app:
+  name: Phân loại kiện hàng từ tám góc chụp
+  one_line: Mỗi trạm gửi tám ảnh cho một kiện để nhận tuyến phân loại trước khi kiện tới cửa gạt.
+load:
+  peak_rps: 1200
+  peak_to_avg: 6
+  slo_p95_ms: 200
+  assumption_why: Từ 1 lên 100 trạm, mỗi trạm có 6 làn, đỉnh 2 kiện/giây/làn. Trung bình ngày bằng một phần sáu đỉnh.
+tiers:
+  - name: parcel-api
+    kind: Deployment
+    bound: cpu
+    load_share: 1
+    per_replica_rps: 600
+    target_util: 0.7
+    replicas_peak: 3
+    replicas_min: 1
+    latency_s: 0.008
+    in_flight: 9.6
+    cold_start_s: 2
+    scale_signal: concurrency
+    gpu: {type: none, per_replica: 0, sharing: none}
+  - name: parcel-infer
+    kind: Deployment
+    bound: gpu
+    load_share: 1
+    per_replica_rps: 1224.5358624574712
+    target_util: 0.7
+    replicas_peak: 2
+    replicas_min: 1
+    latency_s: 0.020
+    in_flight: 24
+    cold_start_s: 30
+    scale_signal: queue_depth
+    gpu: {type: Tesla T4, per_replica: 1, sharing: dedicated}
+evidence:
+  from_s1: {X_gpu_img_s: 9796.28689965977, T_cold_s: 0.16798314599873265}
+  from_s2: {queue_policy_p95_wait_s: 1, cpu_policy_p95_wait_s: 109}
+cost:
+  gpu_hour_usd: 0.40
+  gpu_hours_per_day_min: 24
+  gpu_hours_per_day_peak: 48
+  usd_per_1k_requests: 0.0006018518518518519
+failure_modes:
+  - what: Thiếu góc chụp hoặc ảnh của kiện khác bị ghép nhầm.
+    detect: Đếm góc duy nhất theo parcel_id và so dấu thời gian giữa tám ảnh.
+    respond: Yêu cầu chụp lại trong ngân sách thời gian hoặc chuyển kiện sang làn thủ công.
+  - what: Dồn kiện trước giờ xuất xe làm kết quả tới sau cửa gạt.
+    detect: Theo dõi tuổi của kiện lâu nhất và số deadline còn dưới 50 ms.
+    respond: Làm nóng replica trước ca, ưu tiên kiện còn kịp và chuyển kiện quá hạn sang làn phụ.
+  - what: Model mới nạp được nhưng đảo nhãn hai tuyến.
+    detect: Chạy kiện chuẩn qua canary và đối chiếu tỷ lệ sai tuyến theo camera.
+    respond: Ngừng cấp traffic cho phiên bản mới và đưa model cũ đã kiểm chứng trở lại.

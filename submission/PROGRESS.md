@@ -3,9 +3,9 @@
 | Checkpoint | Bằng chứng hiện có | Việc còn lại |
 |---|---|---|
 | CP1 · Môi trường | [MSSV](student.txt), [GPU](../results/env.json), [laptop](../results/local.json). Python, spawn và IO đều đạt. | Đã xong bước chuẩn bị. |
-| CP2 · Một GPU | [Baseline, profile và ba lượt tối ưu](../results/s1/). [Bản export](../results/s1.json) lấy từ `batch64`, lượt có throughput cao nhất đã đo. | Học viên tự viết `s1/STACK.md` và `s1/OPTIMISE.md`, gồm bằng chứng cho một thay đổi không giúp đạt mục tiêu đã đặt. |
-| CP3 · Matrix | Laptop gợi ý 8 worker. | Chọn số worker, tự ghi và commit chín dự đoán trước matrix. Sau đó kiểm tra spawn, matrix và đường scaling. |
-| CP4 · Cluster | Đã có cold start trong bản export S1. | Kiểm tra shard, đo hai policy, export S2 và hoàn thiện FINDINGS. |
-| CP5 · Thiết kế | Đã có mẫu báo cáo mang tên học viên. | Hoàn thiện thiết kế, manifest, báo cáo và [checklist nộp bài](../SUBMISSION.md). |
+| CP2 · Một GPU | [Baseline, profile và ba lượt tối ưu](../results/s1/), [export batch64](../results/s1.json), [STACK](s1/STACK.md) và [bản phân tích do Codex soạn](s1/OPTIMISE.md). | Học viên tự viết phần phân tích nộp theo quy định của lab. |
+| CP3 · Matrix | [Dự đoán do AI đề xuất](s2/predictions.yaml) đã commit trước khi đo. Spawn chạy sạch, [matrix](../results/s2/matrix.json) đạt 12/12; lượt scaling lặp cho s ≈ 0,56. | Học viên xem lại [cách fit và giới hạn](s2/FINDINGS.md). |
+| CP4 · Cluster | [Export S2](../results/s2.json) có đủ matrix, scaling, shard và hai policy. Cả 6.000 kiện được xử lý đúng một lần; p95 chờ CPU/queue là 109/1 giây. | Học viên tự viết phần giải thích nộp theo quy định của lab. |
+| CP5 · Thiết kế | Có [thiết kế tham khảo](s3/DESIGN.md), [sizing](s3/design.yaml), [hai manifest](s3/manifests/) và [báo cáo tổng hợp có ghi nguồn AI](../report/individual/2A202603546_BuiTheAnh.md). | Học viên xác nhận thông tin cá nhân, đối chiếu quy định dùng AI, tự hoàn thiện phần nộp và nộp trên LMS. |
 
-Sau lượt `batch64`, `status` ghi nhận 6/14 mục. [Bản tự chấm](../results/score_public.json) ghi nhận 25/25 điểm script S1 và 25/67 điểm script toàn lab. Phần TA đang chờ chấm.
+`status` ghi nhận 14/14 mục; `s3 check` đạt 19/19. [Điểm thực hành công khai](../results/score_public.json) là 67/67 điểm script. Các phép đo GPU/CPU dùng dữ liệu gốc, còn thiết kế dịch vụ chỉ được kiểm tra tĩnh. Phần TA và vấn đáp đang chờ chấm.

@@ -1,0 +1,18 @@
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: parcel-infer
+spec:
+  scaleTargetRef: {apiVersion: apps/v1, kind: Deployment, name: parcel-infer}
+  minReplicas: 1
+  maxReplicas: 2
+  metrics:
+    - type: External
+      external:
+        metric:
+          name: parcel_queue_depth
+          selector: {matchLabels: {queue: inference}}
+        target: {type: AverageValue, averageValue: "16"}
+  behavior:
+    scaleDown:
+      stabilizationWindowSeconds: 120

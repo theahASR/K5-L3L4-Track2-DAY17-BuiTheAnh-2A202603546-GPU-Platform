@@ -87,14 +87,16 @@ python run.py grade
 ## Checklist trước khi nộp
 
 - [ ] Repo cá nhân đúng mẫu tên, link LMS trỏ đúng repo.
-- [ ] `submission/student.txt` có đúng MSSV đã dùng trong các môi trường đo.
+- [x] `submission/student.txt` có đúng MSSV đã dùng trong các môi trường đo.
 - [ ] Báo cáo đã đổi tên thành `report/individual/MSSV_HoTen.md`, điền đủ mục và kiểm tra các link bằng chứng.
-- [ ] Có STACK, OPTIMISE, FINDINGS, DESIGN, design YAML và 2–4 manifest.
-- [ ] Có kết quả môi trường, baseline, các lượt tối ưu, profile summary và `results/s1.json`; khai rõ nếu dùng fixture.
-- [ ] Dự đoán đã được lưu/commit trước matrix và giữ nguyên sau khi đo.
-- [ ] Có matrix, scaling, shard, cả hai policy mô phỏng và `results/s2.json` đã export sau cùng.
-- [ ] Đã đọc `status`, `s3 check`, `grade`, xử lý hoặc khai rõ mục chưa đạt; không có cảnh báo thay đổi FROZEN.
-- [ ] Lịch sử commit thể hiện các mốc, code khớp với tag và số đo nộp.
+- [x] Có STACK, OPTIMISE, FINDINGS, DESIGN, design YAML và 2–4 manifest.
+- [x] Có kết quả môi trường, baseline, các lượt tối ưu, profile summary và `results/s1.json`; khai rõ nếu dùng fixture.
+- [x] Dự đoán đã được lưu/commit trước matrix và giữ nguyên sau khi đo. [Nguồn dự đoán và kết quả](submission/s2/FINDINGS.md).
+- [x] Có matrix, scaling, shard, cả hai policy mô phỏng và `results/s2.json` đã export sau cùng.
+- [x] Đã đọc `status`, `s3 check`, `grade`, xử lý hoặc khai rõ mục chưa đạt; không có cảnh báo thay đổi FROZEN.
+- [x] Lịch sử commit thể hiện các mốc, code khớp với tag và số đo nộp.
 - [ ] Không commit API key, password, `.env`, dữ liệu nhạy cảm hoặc kết quả của người khác.
 - [ ] Đã push bài, kiểm tra file hiển thị trên repo và tự nộp link LMS trước deadline.
 - [ ] Có thể giải thích nguồn và đơn vị của một con số bất kỳ trong bài nộp.
+
+Các dấu chọn trên ghi nhận kết quả kiểm tra kỹ thuật của bản tham khảo có dùng AI. Nguồn tác giả, phạm vi hỗ trợ và các mục cá nhân còn mở được ghi trong [báo cáo](report/individual/2A202603546_BuiTheAnh.md).
