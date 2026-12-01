@@ -59,11 +59,12 @@ def _normalize(x, device):
             torch.tensor(STD, device=device).view(1, 3, 1, 1),
         )
     mean, std = _NORM[key]
-    return x.to(device, non_blocking=True).float().div_(255).sub_(mean).div_(std)
+    x = x.to(device, non_blocking=True).float().div_(255).sub_(mean).div_(std)
+    return x.to(memory_format=torch.channels_last)
 
 
 def build_model() -> torch.nn.Module:
-    return torchvision.models.resnet18(num_classes=10)
+    return torchvision.models.resnet18(num_classes=10).to(memory_format=torch.channels_last)
 
 
 def make_optimizer(model):
@@ -101,7 +102,7 @@ def train_one_epoch(model, opt, loader, device) -> list[float]:
 
 
 def prepare_for_inference(model, device):
-    return model.to(device).eval()
+    return model.to(device).eval().to(memory_format=torch.channels_last)
 
 
 @torch.no_grad()
